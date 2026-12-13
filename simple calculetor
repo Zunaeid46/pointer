@@ -1,0 +1,71 @@
+#include <stdio.h>
+
+// Function Declaration
+int addition(int, int);
+int subtraction(int, int);
+int multiplication(int, int);
+float division(int, int);
+
+int main()
+{
+    int a, b, choice;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("\n1. Press 1 for Addition");
+    printf("\n2. Press 2 for Subtraction");
+    printf("\n3. Press 3 for Multiplication");
+    printf("\n4. Press 4 for Division");
+
+    printf("\n\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    switch(choice)
+    {
+        case 1:
+            printf("Result = %d", addition(a, b));
+            break;
+
+        case 2:
+            printf("Result = %d", subtraction(a, b));
+            break;
+
+        case 3:
+            printf("Result = %d", multiplication(a, b));
+            break;
+
+        case 4:
+            if(b != 0)
+                printf("Result = %.2f", division(a, b));
+            else
+                printf("Cannot divide by zero");
+            break;
+
+        default:
+            printf("Invalid choice!");
+    }
+
+}
+
+// Function Definition
+
+int addition(int a, int b)
+{
+    return a + b;
+}
+
+int subtraction(int a, int b)
+{
+    return a - b;
+}
+
+int multiplication(int a, int b)
+{
+    return a * b;
+}
+
+float division(int a, int b)
+{
+    return (float)a / b;
+}
